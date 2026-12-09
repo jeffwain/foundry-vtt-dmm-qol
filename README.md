@@ -79,6 +79,19 @@ Self-explanatory, but turn off the sidebar tabs you don't use (like decks). **Co
 
 Clicking an entry in the Placeables sidebar tab centers the canvas on it without changing the zoom. Middle-clicking an entry opens its sheet. Each can be turned off in **Configure Sidebar Tweaks**.
 
+### Canvas Keyboard Shortcuts
+
+Turn on **Enable Canvas Keyboard Shortcuts** (off by default, per user) to switch scene controls with single keys. They only work while no token is selected, so the keys still move a selected token as usual.
+
+| Key | Press once | Press twice |
+|---|---|---|
+| **V** | Select tool of whichever controls are open | Token controls with Select |
+| **P** | Drawing tools with Draw Freehand | Drawing palette with the Information drawing role |
+| **A** | Same as P, only while core's **Left-Click to Release Objects** is on | Same as P |
+| **W** | Wall tools with Draw Walls | — |
+
+While they're in use, W and A open their tools instead of panning the canvas. Rebind any of them in **Configure Controls**.
+
 ### Module Settings Pane
 
 A sidebar addition for module developers and GMs that lets you quickly access module settings or enable/disable modules with fewer steps, bypassing the Settings sidebar pane.

@@ -20,6 +20,7 @@ import "./group-rolls/index.js";
 import "./css-tweaks/index.js";
 import "./token-hud/index.js";
 import "./placeables-tab/index.js";
+import "./canvas-shortcuts/index.js";
 // Last, so its setting sits at the bottom of the Configure Settings list.
 import "./x-card/index.js";
 
