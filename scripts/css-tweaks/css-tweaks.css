@@ -22,4 +22,9 @@
       --menu-padding: 0;
     }
   }
+
+  /* Chromium (the Electron client, FLC) draws scaled images jagged without this. */
+  img {
+    image-rendering: smooth;
+  }
 }

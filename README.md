@@ -110,7 +110,7 @@ Adds a stylized version of John Stavropolous's X-Card safety tools. Look for the
 
 ### CSS Tweaks
 
-Small CSS tweaks that clean up the interface, like chat spacing and sidebar padding.
+Small CSS tweaks that clean up the interface, like chat spacing and sidebar padding, and smooth image rendering for Chromium.
 
 &nbsp;
 
