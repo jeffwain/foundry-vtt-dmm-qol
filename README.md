@@ -81,7 +81,7 @@ Clicking an entry in the Placeables sidebar tab centers the canvas on it without
 
 ### Canvas Keyboard Shortcuts
 
-Turn on **Enable Canvas Keyboard Shortcuts** (off by default, per user) to switch scene controls with single keys. They only work while no token is selected, so the keys still move a selected token as usual.
+In **Configure Canvas Shortcuts**, turn on **Enable Canvas Keyboard Shortcuts** (off by default, per user) to switch scene controls and clear targets with single keys. Each shortcut has its own switch there, next to the key it's bound to now. The tool keys only work while no token is selected, so they still move a selected token as usual. X and Alt+X work either way.
 
 | Key | Press once | Press twice |
 |---|---|---|
@@ -89,8 +89,10 @@ Turn on **Enable Canvas Keyboard Shortcuts** (off by default, per user) to switc
 | **P** | Drawing tools with Draw Freehand | Drawing palette with the Information drawing role |
 | **A** | Same as P, only while core's **Left-Click to Release Objects** is on | Same as P |
 | **W** | Wall tools with Draw Walls | — |
+| **X** | Clear your targets | Also release your selected tokens |
+| **Alt+X** | GM only: clear every player's targets | — |
 
-While they're in use, W and A open their tools instead of panning the canvas. Rebind any of them in **Configure Controls**.
+While they're in use, W and A open their tools instead of panning the canvas. Rebind any of them in **Configure Controls**. If SmartTarget or Monk's Little Details is active, the window also lists its own clear-targets shortcut, and warns if it's on the same key as one of these.
 
 ### Module Settings Pane
 

@@ -1,28 +1,33 @@
 /**
- * Canvas Shortcuts — single keys for switching scene controls, off until the
- * "Enable Canvas Keyboard Shortcuts" setting is on.
+ * Canvas Shortcuts — single keys for the canvas, off until the "Enable Canvas
+ * Keyboard Shortcuts" setting is on. Each can be switched off on its own in
+ * the Canvas Shortcuts settings window.
  *
  * - V: the select tool of whichever control is open. Twice: Tokens > Select.
  * - P: the Drawing tools with Draw Freehand. Twice: the drawing palette, set to Information.
  * - A: the same as P, while core's Left-Click to Release Objects is on.
  * - W: the Wall tools with the basic wall tool.
+ * - X: clear your targets. Twice: also release your selected tokens.
+ * - Alt+X (GM): clear everyone's targets.
  *
  * They're core keybindings, so they can be rebound under Configure Controls.
- * They only act when no token is selected: with one selected, the keys are
- * left to core (W moves the token).
+ * The tool keys only act when no token is selected: with one selected, they're
+ * left to core (W moves the token). X and Alt+X act either way.
  */
 
 import CONSTANTS from "../shared/constants.js";
-import { ACTIONS, KEYS } from "./keys.js";
+import { ACTIONS, KEYS, toggleKey } from "./keys.js";
 import { doublePressDetector } from "./double-press.js";
+import { registerSettings } from "./settings.js";
 
 const MODULE = CONSTANTS.MODULE_NAME;
+const SOCKET = `module.${MODULE}`;
 const DOUBLE_PRESS_MS = 400;
 
 const isDoublePress = doublePressDetector(DOUBLE_PRESS_MS);
 
-function enabled() {
-  return game.settings.get(MODULE, KEYS.ENABLED);
+function isOn(action) {
+  return game.settings.get(MODULE, KEYS.ENABLED) && game.settings.get(MODULE, toggleKey(action));
 }
 
 function isTyping(event) {
@@ -31,10 +36,10 @@ function isTyping(event) {
 }
 
 /** Whether a shortcut may act on this key press. */
-function canAct(context) {
-  if (!enabled() || !canvas?.ready || !ui.controls) return false;
+function canAct(action, context, withTokens) {
+  if (!isOn(action) || !canvas?.ready || !ui.controls) return false;
   if (isTyping(context.event)) return false;
-  return !canvas.tokens?.controlled.length;
+  return withTokens || !canvas.tokens?.controlled.length;
 }
 
 /** First of the tool names this control has, for names that differ by version. */
@@ -110,6 +115,28 @@ function wallTools() {
   return openControl("walls", ["wall", "walls"]);
 }
 
+// X -----------------------------------------------------------------------------
+
+function clearTargets(double) {
+  canvas.tokens.setTargets([]);
+  if (double) canvas.tokens.releaseAll();
+}
+
+// Alt+X -------------------------------------------------------------------------
+
+/** GM only: clear our targets, and tell every other client to clear theirs. */
+function clearAllTargets() {
+  canvas.tokens.setTargets([]);
+  game.socket.emit(SOCKET, { type: "clear-targets" });
+}
+
+function listenForClearTargets() {
+  game.socket.on(SOCKET, (data) => {
+    if (data?.type !== "clear-targets" || !canvas?.ready || !game.user.targets.size) return;
+    canvas.tokens.setTargets([]);
+  });
+}
+
 // Registration ------------------------------------------------------------------
 
 /** Core's Left-Click to Release Objects setting. */
@@ -120,6 +147,7 @@ function leftClickReleases() {
 // `needs` is the control the shortcut opens; without it (players have no Walls
 // control) the key is left to core. `when` gates a shortcut on something else.
 // Shortcuts with the same `group` count towards each other's double press.
+// `withTokens` lets a shortcut act while tokens are selected. `restricted` is GM only.
 const SHORTCUTS = [
   { action: ACTIONS.SELECT, key: "KeyV", run: selectTool },
   { action: ACTIONS.DRAW, key: "KeyP", needs: "drawings", run: drawingTools },
@@ -132,30 +160,36 @@ const SHORTCUTS = [
     run: drawingTools,
   },
   { action: ACTIONS.WALLS, key: "KeyW", needs: "walls", run: wallTools },
+  { action: ACTIONS.CLEAR_TARGETS, key: "KeyX", withTokens: true, run: clearTargets },
+  {
+    action: ACTIONS.CLEAR_ALL_TARGETS,
+    key: "KeyX",
+    modifiers: ["Alt"],
+    withTokens: true,
+    restricted: true,
+    run: clearAllTargets,
+  },
 ];
 
 Hooks.once("init", () => {
-  game.settings.register(MODULE, KEYS.ENABLED, {
-    name: "CANVAS-SHORTCUTS.enabled-name",
-    hint: "CANVAS-SHORTCUTS.enabled-hint",
-    scope: "client",
-    config: true,
-    type: Boolean,
-    default: false,
-  });
+  registerSettings(SHORTCUTS);
 
-  for (const { action, group = action, key, needs, when, run } of SHORTCUTS) {
+  for (const { action, group = action, key, modifiers = [], needs, when, withTokens, restricted, run } of SHORTCUTS) {
     game.keybindings.register(MODULE, action, {
       name: `CANVAS-SHORTCUTS.${action}-name`,
       hint: `CANVAS-SHORTCUTS.${action}-hint`,
-      editable: [{ key }],
+      editable: [{ key, modifiers }],
+      restricted,
       // Ahead of core, so W and A switch tools instead of panning.
       precedence: CONST.KEYBINDING_PRECEDENCE.PRIORITY,
       onDown: (context) => {
-        if (!canAct(context) || (needs && !ui.controls.controls[needs]) || (when && !when())) return false;
+        if (!canAct(action, context, withTokens)) return false;
+        if ((needs && !ui.controls.controls[needs]) || (when && !when())) return false;
         run(isDoublePress(group, Date.now()));
         return true;
       },
     });
   }
 });
+
+Hooks.once("ready", listenForClearTargets);

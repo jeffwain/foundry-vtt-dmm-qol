@@ -34,6 +34,7 @@ Hooks.once("init", () => {
     "sidebar-tabs-menu",
     "sidebar-tweaks-menu",
     "token-hud-menu",
+    "canvas-shortcuts-menu",
     "fonts-menu",
   ]);
 });

@@ -12,6 +12,7 @@
  *   static MODULE        – settings namespace (defaults to this package)
  *   static SETTING_KEYS  – ordered array of setting keys to render
  *   static DEFAULT_OPTIONS.window.title / id  – window chrome
+ *   _labelHTML(key, cfg) – optional label markup for one setting
  *   _extraHTML()         – optional extra content (e.g. a sub-dialog button)
  *   _onExtraAction(a)    – optional handler for data-action buttons in extras
  */
@@ -84,7 +85,7 @@ export default class SettingsGroupDialog extends ApplicationV2 {
 
     return `
 			<div class="form-group">
-				<label>${escapeHTML(localizeText(cfg.name ?? key))}</label>
+				<label>${this._labelHTML(key, cfg)}</label>
 				<div class="form-fields">${control}</div>
 				${hint}
 			</div>`;
@@ -98,6 +99,11 @@ export default class SettingsGroupDialog extends ApplicationV2 {
 				<button type="button" data-action="cancel"><i class="fas fa-close"></i> ${game.i18n.localize("DMM.Cancel")}</button>
 				<button type="submit" data-action="save"><i class="fas fa-save"></i> ${game.i18n.localize("DMM.Save")}</button>
 			</footer>`;
+  }
+
+  /** A setting's label markup. Override to add to it. */
+  _labelHTML(key, cfg) {
+    return escapeHTML(localizeText(cfg.name ?? key));
   }
 
   /** Optional extra markup (buttons/content) appended after the settings rows. */
