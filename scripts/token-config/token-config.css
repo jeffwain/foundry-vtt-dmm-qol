@@ -1,0 +1,11 @@
+/* ── Token Config - Prototype Button ─────────────────────────────────────── */
+/* Core's .header-control is a square icon button; this one carries a label. */
+.application.token-config .window-header .dmm-prototype-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  inline-size: auto;
+  padding-inline: 0.5rem;
+  font-size: var(--font-size-13);
+  white-space: nowrap;
+}

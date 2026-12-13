@@ -64,6 +64,9 @@
     },
     {
       "src": "scripts/token-hud/token-hud.css"
+    },
+    {
+      "src": "scripts/token-config/token-config.css"
     }
   ],
   "languages": [
