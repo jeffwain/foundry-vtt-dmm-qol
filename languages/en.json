@@ -114,8 +114,6 @@
   "GROUP-ROLLS.remove": "Remove",
   "GROUP-ROLLS.no-gm": "A GM needs to be online for rolls to show on the card.",
   "CSS-TWEAKS.enabled-name": "Enable UI Styling Tweaks",
-  "TOKEN-CONFIG.prototype-button-name": "Token Settings: Prototype Button",
-  "TOKEN-CONFIG.prototype-button-hint": "Adds a Prototype button to a placed token's settings header that switches to the actor's prototype token settings.",
   "TOKEN-CONFIG.prototype-label": "Prototype",
   "TOKEN-CONFIG.prototype-tooltip": "Switch to the actor's prototype token settings",
   "PLACEABLES-TAB.center-name": "Placeables Tab: Center on Click",

@@ -102,9 +102,10 @@ A sidebar addition for module developers and GMs that lets you quickly access mo
 
 Adds *Roll NPCs* and *Roll All* buttons and a row context menu (reset, retroactive advantage/disadvantage, remove) to the D&D 5e system's group roll request cards. I use this with Tidy's group sheet to speed things up. Turn it on or off in **Configure Sidebar Tweaks**.
 
-### Prototype Button in Token Settings
+### Token Settings
 
-Adds a **Prototype** button to a placed token's settings header. It closes that window and opens the actor's prototype token settings in the same spot. Shows only if you own the actor and can configure tokens.
+- Adds a **Prototype** button to a placed token's settings header. It closes that window and opens the actor's prototype token settings in the same spot. Shows only if you own the actor and can configure tokens.
+- Ticking **Randomize Wildcard Images** in prototype token settings changes the image path to its folder plus `*`, so every image in that folder is used.
 
 ### Stop Placing Measured Templates
 

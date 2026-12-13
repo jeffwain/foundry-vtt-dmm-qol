@@ -1,15 +1,14 @@
 /**
- * Token Config — adds a "Prototype" button to a placed token's settings
- * header that swaps the window for the actor's prototype token settings.
- *
- * Core has no hook for frame buttons, so the button is added to the header on
- * render, left of the controls menu.
+ * Token Config — tweaks to the token settings windows:
+ * - a "Prototype" button in a placed token's settings header that swaps the
+ *   window for the actor's prototype token settings. Core has no hook for
+ *   frame buttons, so it's added to the header on render.
+ * - ticking Randomize Wildcard Images in the prototype settings turns the
+ *   image path into its folder plus "*", so every image there is used.
  */
 
-import CONSTANTS from "../shared/constants.js";
-import { KEYS } from "./keys.js";
+import { folderWildcard } from "./wildcard.js";
 
-const MODULE = CONSTANTS.MODULE_NAME;
 const BUTTON_CLASS = "dmm-prototype-button";
 
 /** The world actor behind a placed token, if this user may edit its prototype. */
@@ -32,7 +31,6 @@ function switchToPrototype(app, actor) {
 function addButton(app) {
   const header = app.window?.header;
   if (!header || header.querySelector(`.${BUTTON_CLASS}`)) return;
-  if (!game.settings.get(MODULE, KEYS.PROTOTYPE_BUTTON)) return;
   const actor = prototypeActor(app.document);
   if (!actor) return;
 
@@ -52,16 +50,24 @@ function addButton(app) {
   else header.append(button);
 }
 
-Hooks.once("init", () => {
-  game.settings.register(MODULE, KEYS.PROTOTYPE_BUTTON, {
-    name: "TOKEN-CONFIG.prototype-button-name",
-    hint: "TOKEN-CONFIG.prototype-button-hint",
-    scope: "client",
-    config: true,
-    type: Boolean,
-    default: true,
-  });
-});
+/**
+ * Rewrite the image path when Randomize Wildcard Images is ticked. Listens in
+ * the capture phase so the new path is in the form before core's change
+ * handler reads it for the preview.
+ */
+function watchRandomImg(app) {
+  const form = app.form;
+  if (!form || form.dataset.dmmWildcardWatch) return;
+  form.dataset.dmmWildcardWatch = "true";
+  form.addEventListener("change", (event) => {
+    if (event.target.name !== "randomImg" || !event.target.checked) return;
+    const input = form.elements["texture.src"];
+    if (!input) return;
+    const wildcard = folderWildcard(input.value);
+    if (wildcard !== input.value) input.value = wildcard;
+  }, { capture: true });
+}
 
 // Fires for TokenConfig and its subclasses, not PrototypeTokenConfig.
 Hooks.on("renderTokenConfig", (app) => addButton(app));
+Hooks.on("renderPrototypeTokenConfig", (app) => watchRandomImg(app));
