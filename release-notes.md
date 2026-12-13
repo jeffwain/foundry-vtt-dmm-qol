@@ -1,3 +1,16 @@
+# v1.2.0
+
+- Add quick canvas keyboard shortcuts for select, drawing, and wall tools
+  - V picks the open control's select tool (twice: Tokens > Select)
+  - P opens freehand drawing, twice for the palette
+  - W opens walls
+  - A matches P while core's Left-Click to Release Objects is on
+- Smooth image rendering CSS for chromium
+- Add X and Alt+X shortcuts. X clears your targets, twice releases selected tokens. Alt+X clear targets for everyone.
+- List module conflicts at the top of settings
+- Add a switch to Prototype token button to the token settings header
+- Add better Wildcard Image handling to token settings. Selecting Randomize Wildcard automatically switches the name to use a folder wildcard.
+
 # v1.1.3
 
 - Apply Token HUD status and movement changes to all selected tokens
