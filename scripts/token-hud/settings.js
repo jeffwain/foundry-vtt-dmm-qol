@@ -10,6 +10,8 @@ import CONSTANTS from "../shared/constants.js";
 import SettingsGroupDialog, { escapeHTML } from "../shared/settings-dialog.js";
 import { resolveValues } from "../shared/overrides.js";
 import { KEYS } from "./keys.js";
+import { hudConflicts } from "./conflicts.js";
+import { conflictsHTML, bindConflictLinks } from "../shared/conflicts.js";
 
 const MODULE = CONSTANTS.MODULE_NAME;
 
@@ -59,6 +61,16 @@ class TokenHudSettings extends SettingsGroupDialog {
       return [KEYS.ENABLED, ...SIZE_KEYS, KEYS.ONE_BY_ONE, KEYS.HOVER_MENUS, KEYS.HOVER, KEYS.FOCUS_HP, KEYS.MULTI_SELECT];
     }
     return game.settings.get(MODULE, KEYS.ENABLED) ? SIZE_KEYS : [];
+  }
+
+  /** Conflicts with other modules, above the settings they switch off. */
+  _headerHTML() {
+    return game.user.isGM ? conflictsHTML(hudConflicts(), { linkFeature: false }) : "";
+  }
+
+  async _replaceHTML(result, content) {
+    await super._replaceHTML(result, content);
+    bindConflictLinks(content);
   }
 
   _extraHTML() {

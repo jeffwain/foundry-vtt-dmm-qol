@@ -13,6 +13,7 @@
  *   static SETTING_KEYS  – ordered array of setting keys to render
  *   static DEFAULT_OPTIONS.window.title / id  – window chrome
  *   _labelHTML(key, cfg) – optional label markup for one setting
+ *   _headerHTML()        – optional content above the rows (e.g. warnings)
  *   _extraHTML()         – optional extra content (e.g. a sub-dialog button)
  *   _onExtraAction(a)    – optional handler for data-action buttons in extras
  */
@@ -94,7 +95,7 @@ export default class SettingsGroupDialog extends ApplicationV2 {
   async _renderHTML() {
     const rows = this.settingKeys.map((k) => this._controlHTML(k)).join("");
     return `
-			<div class="standard-form">${rows}${this._extraHTML()}</div>
+			<div class="standard-form">${this._headerHTML()}${rows}${this._extraHTML()}</div>
 			<footer class="form-footer">
 				<button type="button" data-action="cancel"><i class="fas fa-close"></i> ${game.i18n.localize("DMM.Cancel")}</button>
 				<button type="submit" data-action="save"><i class="fas fa-save"></i> ${game.i18n.localize("DMM.Save")}</button>
@@ -104,6 +105,11 @@ export default class SettingsGroupDialog extends ApplicationV2 {
   /** A setting's label markup. Override to add to it. */
   _labelHTML(key, cfg) {
     return escapeHTML(localizeText(cfg.name ?? key));
+  }
+
+  /** Optional markup (e.g. warnings) placed before the settings rows. */
+  _headerHTML() {
+    return "";
   }
 
   /** Optional extra markup (buttons/content) appended after the settings rows. */

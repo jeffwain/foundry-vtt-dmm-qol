@@ -220,7 +220,7 @@
   "TOKEN-HUD.status-hint": "Right click to apply overlay, Ctrl (Cmd) click to reduce levels.",
   "TOKEN-HUD.hover-shortcut-name": "GM Hover HP Shortcut",
   "TOKEN-HUD.hover-shortcut-hint": "When the GM hovers a token, a small HP tab shows at its bottom right corner. Clicking it opens the full HUD. Has no effect for players.",
-  "TOKEN-HUD.conflict-custom-dnd5e": "DMM Token HUD is off because Custom D&D 5e's Token HUD Improvements is also on. Turn it off in Game Settings → Configure Settings → Custom D&D 5e → Configure Interface → Token HUD Improvements, then reload.",
-  "TOKEN-HUD.conflict-custom-dnd5e-multi-select": "DMM's Apply HUD Changes to All Selected Tokens is off because Custom D&D 5e's Toggle Status Effects on Selected is also on. Turn that off in Game Settings → Configure Settings → Custom D&D 5e → Configure Interface → Tokens, then reload.",
-  "TOKEN-HUD.conflict-illandril": "DMM Token HUD is off because Illandril's Token HUD Scale is also active. Disable it in Game Settings → Manage Modules, then reload."
+  "TOKEN-HUD.conflict-custom-dnd5e": "{feature}: HUD Button Scale, Zoom Response, Smallest Size and 1×1 HUD are off because Custom D&D 5e's Token HUD Improvements is on. To use ours, turn Token HUD Improvements off in [Custom D&D 5e's Interface settings], then reload.",
+  "TOKEN-HUD.conflict-custom-dnd5e-multi-select": "{feature}: Apply HUD Changes to All Selected Tokens is off because Custom D&D 5e's Toggle Status Effects on Selected is on. To use ours, turn that off under Tokens in [Custom D&D 5e's Interface settings], then reload.",
+  "TOKEN-HUD.conflict-illandril": "{feature}: HUD Button Scale, Zoom Response, Smallest Size and 1×1 HUD are off because Illandril's Token HUD Scale is active. To use ours, disable it in [Manage Modules], then reload."
 }
