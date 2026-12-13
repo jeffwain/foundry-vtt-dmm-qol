@@ -37,17 +37,17 @@ const FEATURE = "token-hud-menu";
 const CUSTOM_DND5E_INTERFACE = { menu: "custom-dnd5e.interface-menu" };
 
 /**
- * Conflicts that matter with the current settings: none while the feature
- * they'd affect is off.
- * @returns {import("../shared/conflicts.js").Conflict[]}
+ * Conflicts that matter with the current settings, for the GM: none while
+ * the feature they'd affect is off.
+ * @returns {import("../shared/settings-warnings.js").SettingsWarning[]}
  */
 export function hudConflicts() {
   const get = (key) => game.settings.get(MODULE, key);
-  if (!get(KEYS.ENABLED)) return [];
+  if (!game.user.isGM || !get(KEYS.ENABLED)) return [];
   const conflicts = [];
   const scaling = scalingConflict();
   if (scaling) {
-    const fix = scaling === "TOKEN-HUD.conflict-illandril" ? { modules: true } : CUSTOM_DND5E_INTERFACE;
+    const fix = scaling === "TOKEN-HUD.conflict-illandril" ? { app: "ModuleManagement" } : CUSTOM_DND5E_INTERFACE;
     conflicts.push({ message: scaling, feature: FEATURE, fix });
   }
   if (get(KEYS.MULTI_SELECT) && multiSelectConflict()) {

@@ -14,6 +14,7 @@ import { normalizeFolder } from "../shared/files.js";
 import { recommendedFolders, hasSearchFolders } from "./folders.js";
 import { KEYS, KINDS, SEARCH_KINDS, SHEET_TYPES, TIDY_ID } from "./keys.js";
 import { validateSearchPath, clearSearchCache } from "../token-images/search.js";
+import { registerWarnings, refreshWarnings } from "../shared/settings-warnings.js";
 
 const MODULE = CONSTANTS.MODULE_NAME;
 
@@ -44,34 +45,35 @@ export function registerPlayerFolderSettings() {
     onChange: () => {
       clearSearchCache();
       markUnsetFolders(document);
+      refreshWarnings();
     },
   });
 
   Hooks.on("renderSettingsConfig", (app, html) => markUnsetFolders(html));
+  registerWarnings(unsetFolderWarnings);
+}
+
+/** The GM's Token HUD image search is on but has no folder to look in. */
+function foldersUnset() {
+  return game.settings.get(MODULE, "ti-enable-hud") && !hasSearchFolders(game.settings.get(MODULE, KEYS.FOLDERS));
+}
+
+/** For the GM, a warning while the image search has nowhere to look. */
+function unsetFolderWarnings() {
+  if (!game.user.isGM || !foldersUnset()) return [];
+  return [{ message: "PLAYER-FOLDERS.unset-warning", fix: { menu: `${MODULE}.player-folders-menu` } }];
 }
 
 /**
- * In Configure Settings, make the Image Folders button primary and warn
- * beneath it while the Token HUD image search has no folder to look in.
- * Safe to run again: it adds or removes the warning to match the setting.
+ * In Configure Settings, make the Image Folders button primary while the
+ * folders are unset. The warning itself is in the list at the top of the
+ * page. Safe to run again.
  * @param {ParentNode} root
  */
 function markUnsetFolders(root) {
-  const unset = !hasSearchFolders(game.settings.get(MODULE, KEYS.FOLDERS));
+  const unset = foldersUnset();
   const selector = `button[data-action="openSubmenu"][data-key="${MODULE}.player-folders-menu"]`;
-  for (const button of root.querySelectorAll(selector)) {
-    button.classList.toggle("bright", unset);
-    const group = button.closest(".form-group");
-    const next = group?.nextElementSibling;
-    const banner = next?.classList.contains("dmm-pf-unset-warning") ? next : null;
-    if (!unset) banner?.remove();
-    else if (group && !banner) {
-      group.insertAdjacentHTML(
-        "afterend",
-        `<div class="notification warning dmm-pf-unset-warning"><p>${escapeHTML(game.i18n.localize("PLAYER-FOLDERS.unset-warning"))}</p></div>`,
-      );
-    }
-  }
+  for (const button of root.querySelectorAll(selector)) button.classList.toggle("bright", unset);
 }
 
 /**

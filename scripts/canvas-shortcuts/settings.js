@@ -2,13 +2,15 @@
  * Canvas Shortcuts settings. Per user: a master switch plus one switch for
  * each shortcut, in their own Configure Settings window. Each shortcut's label
  * shows its current keys, and active modules with their own target shortcuts
- * (SmartTarget, Monk's Little Details) are listed below.
+ * (SmartTarget, Monk's Little Details) are listed below. Any that share a key
+ * with one of ours are listed as warnings at the top.
  */
 
 import CONSTANTS from "../shared/constants.js";
 import SettingsGroupDialog, { escapeHTML } from "../shared/settings-dialog.js";
 import { relatedShortcuts } from "./bindings.js";
 import { KEYS, RELATED_MODULES, toggleKey } from "./keys.js";
+import { registerWarnings, warningsHTML, bindWarningLinks } from "../shared/settings-warnings.js";
 
 const MODULE = CONSTANTS.MODULE_NAME;
 
@@ -32,6 +34,42 @@ function usableShortcuts() {
   );
 }
 
+/**
+ * Other modules' target shortcuts, each with any of the given shortcuts of
+ * ours that share its key.
+ * @param {{action: string}[]} list  Our shortcuts to compare.
+ */
+function relatedRows(list) {
+  const ours = list.map(({ action }) => ({
+    name: game.i18n.localize(`CANVAS-SHORTCUTS.${action}-name`),
+    bindings: game.keybindings.get(MODULE, action),
+  }));
+  return relatedShortcuts(RELATED_MODULES, ours, {
+    activeModule: (id) => {
+      const mod = game.modules.get(id);
+      return mod?.active ? { title: mod.title } : null;
+    },
+    shortcut: (id, action) => {
+      const registered = game.keybindings.actions.get(`${id}.${action}`);
+      if (!registered) return null;
+      return { name: game.i18n.localize(registered.name), bindings: game.keybindings.get(id, action) };
+    },
+  });
+}
+
+/** A warning for each shortcut of ours that's on and shares a key with another module's. */
+function shortcutClashes() {
+  if (!game.settings.get(MODULE, KEYS.ENABLED)) return [];
+  const on = usableShortcuts().filter(({ action }) => game.settings.get(MODULE, toggleKey(action)));
+  return relatedRows(on).flatMap((row) =>
+    row.clashes.map((ours) => ({
+      message: "CANVAS-SHORTCUTS.clash-warning",
+      fix: { app: "ControlsConfig" },
+      data: { ours, module: row.module, theirs: row.name },
+    })),
+  );
+}
+
 class CanvasShortcutsSettings extends SettingsGroupDialog {
   static MODULE = MODULE;
   static DEFAULT_OPTIONS = {
@@ -51,36 +89,27 @@ class CanvasShortcutsSettings extends SettingsGroupDialog {
     return `${label} ${keysHTML(game.keybindings.get(MODULE, shortcut.action))}`;
   }
 
+  _headerHTML() {
+    return warningsHTML(shortcutClashes());
+  }
+
+  async _replaceHTML(result, content) {
+    await super._replaceHTML(result, content);
+    bindWarningLinks(content);
+  }
+
   /** Other modules' target shortcuts, so overlaps with ours are easy to spot. */
   _extraHTML() {
-    const ours = usableShortcuts().map(({ action }) => ({
-      name: game.i18n.localize(`CANVAS-SHORTCUTS.${action}-name`),
-      bindings: game.keybindings.get(MODULE, action),
-    }));
-    const rows = relatedShortcuts(RELATED_MODULES, ours, {
-      activeModule: (id) => {
-        const mod = game.modules.get(id);
-        return mod?.active ? { title: mod.title } : null;
-      },
-      shortcut: (id, action) => {
-        const registered = game.keybindings.actions.get(`${id}.${action}`);
-        if (!registered) return null;
-        return { name: game.i18n.localize(registered.name), bindings: game.keybindings.get(id, action) };
-      },
-    });
+    const rows = relatedRows(usableShortcuts());
     if (!rows.length) return "";
 
     const items = rows
-      .map((row) => {
-        const clash = row.clashes.length
-          ? `<p class="hint">${escapeHTML(game.i18n.format("CANVAS-SHORTCUTS.related-clash", { names: row.clashes.join(", ") }))}</p>`
-          : "";
-        return `
+      .map(
+        (row) => `
 			<div class="form-group">
 				<label>${escapeHTML(row.module)}: ${escapeHTML(row.name)} ${keysHTML(row.bindings)}</label>
-				${clash}
-			</div>`;
-      })
+			</div>`,
+      )
       .join("");
     return `
 			<fieldset>
@@ -94,6 +123,7 @@ class CanvasShortcutsSettings extends SettingsGroupDialog {
 /** @param {{action: string, restricted?: boolean, needs?: string}[]} list  The shortcuts, in display order. */
 export function registerSettings(list) {
   shortcuts = list;
+  registerWarnings(shortcutClashes);
 
   game.settings.registerMenu(MODULE, "canvas-shortcuts-menu", {
     name: "CANVAS-SHORTCUTS.name",

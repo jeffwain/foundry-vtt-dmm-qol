@@ -13,6 +13,7 @@ import { KEYS, SEARCH_KINDS } from "../player-folders/keys.js";
 import { migrateSearchPaths } from "../player-folders/folders.js";
 import { openPlayerFolders } from "../player-folders/settings.js";
 import { searchPathsFor, clearSearchCache } from "./search.js";
+import { refreshWarnings } from "../shared/settings-warnings.js";
 
 const MODULE = CONSTANTS.MODULE_NAME;
 
@@ -53,6 +54,8 @@ export function registerTokenImageSettings() {
     config: false,
     type: Boolean,
     default: true,
+    // The missing-folders warning only shows while the search is on.
+    onChange: () => refreshWarnings(),
   });
 
   game.settings.register(MODULE, "ti-fuzzy-threshold", {

@@ -12,7 +12,7 @@
 
 import { registerSettings, getHudSettings } from "./settings.js";
 import { scalingConflict, multiSelectConflict, hudConflicts } from "./conflicts.js";
-import { registerConflicts } from "../shared/conflicts.js";
+import { registerWarnings } from "../shared/settings-warnings.js";
 import { startScaling, writeHudVars, rerenderOpenHuds } from "./scale.js";
 import { startPalettes } from "./palettes.js";
 import { startHover } from "./hover.js";
@@ -25,7 +25,7 @@ function refreshAll() {
 }
 
 Hooks.once("init", () => registerSettings(refreshAll));
-registerConflicts(hudConflicts);
+registerWarnings(hudConflicts);
 
 Hooks.once("ready", () => {
   if (!getHudSettings().enabled) return;

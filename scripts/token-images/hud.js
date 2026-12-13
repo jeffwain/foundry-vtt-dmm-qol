@@ -197,7 +197,6 @@ async function togglePalette(button, token) {
 
   let searchSeq = 0;
   let debounceTimer = null;
-  const warnedKinds = new Set();
   const clearPendingDebounce = () => {
     if (debounceTimer !== null) {
       clearTimeout(debounceTimer);
@@ -224,12 +223,8 @@ async function togglePalette(button, token) {
       return;
     }
     if (seq !== searchSeq || !palette.isConnected) return;
+    // With no folder set, the results area says so and links to Image Folders.
     renderResults(results, images, token, kind, getMode());
-    // Warn once per kind each time the palette opens, not on every keystroke.
-    if (!images?.length && !searchPathsFor(kind).length && !warnedKinds.has(kind)) {
-      warnedKinds.add(kind);
-      ui.notifications.warn(game.i18n.format("TOKEN-IMAGES.no-paths-warning", { kind: kindLabel(kind) }));
-    }
   };
 
   portraitToggle.addEventListener("click", (ev) => {

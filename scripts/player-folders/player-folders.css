@@ -6,12 +6,6 @@
   display: none;
 }
 
-/* ── Configure Settings - No Folders Warning ─────────────────────────────── */
-/* Core's .notification.warning look, as a banner under the Image Folders menu. */
-:where(#settings-config) .dmm-pf-unset-warning {
-  margin-block: 0.25rem 0.5rem;
-}
-
 :where(#dmm-player-folders) {
   /* ── Folders Dialog - Presets ──────────────────────────────────────────── */
   .dmm-pf-presets {

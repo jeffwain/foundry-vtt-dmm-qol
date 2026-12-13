@@ -38,10 +38,10 @@
   }
 }
 
-/* ── Settings - Module Conflicts ─────────────────────────────────────────── */
+/* ── Settings - Warnings ─────────────────────────────────────────────────── */
 /* Core's .notification.warning banners, stacked at the top of Configure
-   Settings and of a feature's dialog. Links open the window to fix it in. */
-:where(#settings-config, .dmm-quality-of-life) .dmm-conflicts {
+   Settings and of a feature's dialog. Links open the window that fixes it. */
+:where(#settings-config, .dmm-quality-of-life) .dmm-settings-warnings {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -51,7 +51,7 @@
     margin: 0;
   }
 
-  .dmm-conflict-link {
+  .dmm-settings-warning-link {
     font-weight: bold;
     text-decoration: underline;
     cursor: pointer;

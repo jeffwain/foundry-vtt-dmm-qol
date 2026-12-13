@@ -11,7 +11,7 @@ import SettingsGroupDialog, { escapeHTML } from "../shared/settings-dialog.js";
 import { resolveValues } from "../shared/overrides.js";
 import { KEYS } from "./keys.js";
 import { hudConflicts } from "./conflicts.js";
-import { conflictsHTML, bindConflictLinks } from "../shared/conflicts.js";
+import { warningsHTML, bindWarningLinks } from "../shared/settings-warnings.js";
 
 const MODULE = CONSTANTS.MODULE_NAME;
 
@@ -65,12 +65,12 @@ class TokenHudSettings extends SettingsGroupDialog {
 
   /** Conflicts with other modules, above the settings they switch off. */
   _headerHTML() {
-    return game.user.isGM ? conflictsHTML(hudConflicts(), { linkFeature: false }) : "";
+    return warningsHTML(hudConflicts(), { linkFeature: false });
   }
 
   async _replaceHTML(result, content) {
     await super._replaceHTML(result, content);
-    bindConflictLinks(content);
+    bindWarningLinks(content);
   }
 
   _extraHTML() {
