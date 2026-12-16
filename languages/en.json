@@ -114,6 +114,8 @@
   "GROUP-ROLLS.remove": "Remove",
   "GROUP-ROLLS.no-gm": "A GM needs to be online for rolls to show on the card.",
   "CSS-TWEAKS.enabled-name": "Enable UI Styling Tweaks",
+  "CHAT-TRIGGERS.enabled-name": "Enrich Roll Card Notes Fields",
+  "CHAT-TRIGGERS.enabled-hint": "Resolves lookups, inline rolls and links in the Trigger and Materials lines of chat cards, like a monster's name in its reaction trigger.",
   "TOKEN-CONFIG.prototype-label": "Prototype",
   "TOKEN-CONFIG.prototype-tooltip": "Switch to the actor's prototype token settings",
   "PLACEABLES-TAB.center-name": "Placeables Tab: Center on Click",

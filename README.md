@@ -109,7 +109,7 @@ Adds *Roll NPCs* and *Roll All* buttons and a row context menu (reset, retroacti
 
 ### Chat Card Triggers
 
-Resolves lookups, inline rolls and links in the **Trigger** line of dnd5e chat cards, so a monster's "When the [[lookup @name lowercase]]{monster} takes fire damage" reads "When the flesh golem takes fire damage", same as the description above it.
+Resolves lookups, inline rolls and links in the **Trigger** line of dnd5e chat cards, so a monster's "When the [[lookup @name lowercase]]{monster} takes fire damage" reads "When the flesh golem takes fire damage", same as the description above it. Turn it on or off with *Enrich Roll Card Notes Fields* in **Configure Sidebar Tweaks**.
 
 ### Stop Placing Measured Templates
 

@@ -11,6 +11,7 @@ import CONSTANTS from "../shared/constants.js";
 import SettingsGroupDialog from "../shared/settings-dialog.js";
 import { KEYS as GROUP_ROLLS_KEYS } from "../group-rolls/keys.js";
 import { KEYS as PLACEABLES_TAB_KEYS } from "../placeables-tab/keys.js";
+import { KEYS as CHAT_TRIGGERS_KEYS } from "../chat-triggers/keys.js";
 
 const MODULE = CONSTANTS.MODULE_NAME;
 
@@ -18,6 +19,7 @@ class SidebarTweaksConfig extends SettingsGroupDialog {
 	static MODULE = MODULE;
 	static SETTING_KEYS = [
 		GROUP_ROLLS_KEYS.ENABLED,
+		CHAT_TRIGGERS_KEYS.ENABLED,
 		PLACEABLES_TAB_KEYS.CENTER_ON_CLICK,
 		PLACEABLES_TAB_KEYS.MIDDLE_CLICK_SHEET,
 	];
@@ -35,8 +37,8 @@ export function registerSidebarTweaksMenu() {
 		hint: "SIDEBAR-TWEAKS.hint",
 		icon: "fa-solid fa-sliders",
 		type: SidebarTweaksConfig,
-		// GM only, because Group Rolls is world scope. The Placeables Tab ones
-		// are per client, but that tab is mainly a GM tool.
+		// GM only, because Group Rolls and Chat Triggers are world scope. The
+		// Placeables Tab ones are per client, but that tab is mainly a GM tool.
 		restricted: true,
 	});
 }

@@ -11,6 +11,9 @@
 
 import CONSTANTS from "../shared/constants.js";
 import { hasEnricher } from "./enrich.js";
+import { KEYS } from "./keys.js";
+
+const MODULE = CONSTANTS.MODULE_NAME;
 
 /** Roll data and relative document, matching dnd5e's getCardData. */
 function enrichmentOptions(message) {
@@ -39,6 +42,27 @@ async function enrichSupplements(message, html) {
   }
 }
 
+/** Redraw cards that have a supplement line, so toggling applies right away. */
+function rerenderSupplementCards() {
+  for (const message of game.messages) {
+    if (message.system?.activation?.condition || message.system?.materials) ui.chat?.updateMessage(message);
+  }
+}
+
+Hooks.once("init", () => {
+  game.settings.register(MODULE, KEYS.ENABLED, {
+    name: "CHAT-TRIGGERS.enabled-name",
+    hint: "CHAT-TRIGGERS.enabled-hint",
+    scope: "world",
+    // Shown in the Sidebar Tweaks menu (sidebar-tabs/tweaks.js).
+    config: false,
+    type: Boolean,
+    default: true,
+    onChange: rerenderSupplementCards,
+  });
+});
+
 Hooks.on("dnd5e.renderChatMessage", (message, html) => {
+  if (!game.settings.get(MODULE, KEYS.ENABLED)) return;
   enrichSupplements(message, html).catch((err) => console.error(`${CONSTANTS.MODULE_NAME} | Could not enrich chat card trigger`, err));
 });
