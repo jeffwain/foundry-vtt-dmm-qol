@@ -107,6 +107,10 @@ Adds *Roll NPCs* and *Roll All* buttons and a row context menu (reset, retroacti
 - Adds a **Prototype** button to a placed token's settings header. It closes that window and opens the actor's prototype token settings in the same spot. Shows only if you own the actor and can configure tokens.
 - Ticking **Randomize Wildcard Images** in prototype token settings changes the image path to its folder plus `*`, so every image in that folder is used.
 
+### Chat Card Triggers
+
+Resolves lookups, inline rolls and links in the **Trigger** line of dnd5e chat cards, so a monster's "When the [[lookup @name lowercase]]{monster} takes fire damage" reads "When the flesh golem takes fire damage", same as the description above it.
+
 ### Stop Placing Measured Templates
 
 Leaves *Place Measured Template* unchecked by default in dnd5e's activity usage dialog for low-automation games like mine. It confuses players and 90% of the time they don't need it.

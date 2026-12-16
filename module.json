@@ -80,7 +80,7 @@
   "socket": true,
   "url": "https://github.com/jeffwain/foundry-vtt-dmm-qol",
   "manifest": "https://github.com/jeffwain/foundry-vtt-dmm-qol/releases/latest/download/module.json",
-  "download": "https://github.com/jeffwain/foundry-vtt-dmm-qol/releases/download/v1.1.3/module.zip",
+  "download": "https://github.com/jeffwain/foundry-vtt-dmm-qol/releases/download/v1.2.0/module.zip",
   "bugs": "https://github.com/jeffwain/foundry-vtt-dmm-qol/issues",
   "flags": {
     "canUpload": true
