@@ -16,6 +16,7 @@ import "./settings-pane/index.js";
 import "./landing/index.js";
 import "./fonts/index.js";
 import "./activity-defaults/index.js";
+import "./system-5e/index.js";
 import "./group-rolls/index.js";
 import "./css-tweaks/index.js";
 import "./token-hud/index.js";
@@ -38,5 +39,6 @@ Hooks.once("init", () => {
     "token-hud-menu",
     "canvas-shortcuts-menu",
     "fonts-menu",
+    "system-5e-menu",
   ]);
 });

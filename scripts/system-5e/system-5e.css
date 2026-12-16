@@ -1,0 +1,26 @@
+/* 5e System tweaks. Each group only applies while its setting puts a class on
+   <body>. */
+
+:where(body.dmm-hide-alignment) {
+  /* ── Hide Alignment - dnd5e Sheets ───────────────────────────────────────── */
+  .dnd5e2:where(.sheet.actor) {
+    .labels > .creature-alignment,
+    .characteristics > .dmm-alignment-row {
+      display: none;
+    }
+  }
+
+  /* ── Hide Alignment - Tidy Sheets ────────────────────────────────────────── */
+  /* Drop the divider dot after the alignment, or the one before it when the
+     alignment ends the header row, so no dot is left doubled or trailing. */
+  .tidy5e-sheet {
+    :where(.actor-details-subtitle-row) :is(
+      .alignment,
+      .alignment + .divider-dot,
+      .divider-dot:has(+ .alignment:last-child)
+    ),
+    .biography-entries > li:has(> label[for="system.details.alignment"]) {
+      display: none;
+    }
+  }
+}

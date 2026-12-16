@@ -67,6 +67,9 @@
     },
     {
       "src": "scripts/token-config/token-config.css"
+    },
+    {
+      "src": "scripts/system-5e/system-5e.css"
     }
   ],
   "languages": [

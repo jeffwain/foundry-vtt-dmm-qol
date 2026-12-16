@@ -113,7 +113,11 @@ Resolves lookups, inline rolls and links in the **Trigger** line of dnd5e chat c
 
 ### Stop Placing Measured Templates
 
-Leaves *Place Measured Template* unchecked by default in dnd5e's activity usage dialog for low-automation games like mine. It confuses players and 90% of the time they don't need it.
+Leaves *Place Measured Template* unchecked by default in dnd5e's activity usage dialog for low-automation games like mine. It confuses players and 90% of the time they don't need it. Turn it on or off in **Configure 5e System**.
+
+### Hide Alignment
+
+Hides the alignment field on actor sheets, for games that don't use it: the NPC header and character biography on dnd5e sheets, and the header and biography tab on Tidy sheets. Values stay on the actor, so turning it off brings them back. Off by default; turn it on in **Configure 5e System**.
 
 ### X-Card
 
