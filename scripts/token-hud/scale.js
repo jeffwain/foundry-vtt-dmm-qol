@@ -13,6 +13,8 @@
 
 import { hudMetrics, oneByOneRect } from "./math.js";
 import { getHudSettings } from "./settings.js";
+import CONSTANTS from "../shared/constants.js";
+import { wrapMethod } from "../shared/wrap.js";
 
 const SCALED_CLASS = "dmm-hud-scaled";
 const GAP_PX = 6;
@@ -61,17 +63,15 @@ export function rerenderOpenHuds() {
 }
 
 function patchOneByOne() {
-  const proto = foundry.applications.hud.BasePlaceableHUD.prototype;
-  const original = proto._updatePosition;
-  proto._updatePosition = function (position) {
-    const result = original.call(this, position);
+  wrapMethod(CONSTANTS.MODULE_NAME, "foundry.applications.hud.BasePlaceableHUD.prototype._updatePosition", function (wrapped, position) {
+    const result = wrapped(position);
     if (!active || !this.object || !getHudSettings().oneByOne) return result;
     return Object.assign(result, oneByOneRect({
       center: this.object.center,
       gridSize: canvas.dimensions.size,
       uiScale: canvas.dimensions.uiScale,
     }));
-  };
+  });
 }
 
 /** Start scaling unless another HUD scaler is on (see scalingConflict). */
