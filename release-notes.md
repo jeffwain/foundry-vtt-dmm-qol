@@ -1,3 +1,9 @@
+# v1.3.0
+
+- Fix roll cards to resolve enrichers in descriptions and notes fields.
+- Add setting option for the roll card resolvers
+- Homebrew support for disabling Alignment
+
 # v1.2.0
 
 - Add quick canvas keyboard shortcuts for select, drawing, and wall tools
